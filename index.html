@@ -81,8 +81,10 @@
     .nav-logo {
       display: flex; align-items: center; gap: .6rem;
       font-family: var(--font-head); font-weight: 700;
-      font-size: 1.1rem; color: var(--fg); text-decoration: none;
+      font-size: 1.1rem; color: #fff; text-decoration: none;
+      transition: color var(--transition);
     }
+    #nav.scrolled .nav-logo { color: var(--fg); }
     .nav-logo svg { flex-shrink: 0; }
     .nav-links {
       display: flex; align-items: center; gap: 2rem;
@@ -90,10 +92,12 @@
     }
     .nav-links a {
       font-family: var(--font-head); font-size: .9rem; font-weight: 500;
-      color: var(--fg-muted); text-decoration: none;
+      color: rgba(255,255,255,.9); text-decoration: none;
       transition: color var(--transition);
     }
-    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover { color: #fff; }
+    #nav.scrolled .nav-links a { color: var(--fg-muted); }
+    #nav.scrolled .nav-links a:hover { color: var(--primary); }
     .nav-cta {
       background: var(--primary); color: #fff !important;
       padding: .5rem 1.25rem; border-radius: var(--radius-full);
