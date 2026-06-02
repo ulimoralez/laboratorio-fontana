@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAC Fontana — Laboratorio de Análisis Clínicos</title>
+  <meta name="description" content="Laboratorio de análisis clínicos de confianza. Resultados precisos, atención personalizada y tecnología de vanguardia para el cuidado de tu salud.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Design Tokens ─────────────────────────────────────── */
+    :root {
+      --primary:     #0891B2;
+      --primary-dark:#0E7490;
+      --secondary:   #22D3EE;
+      --accent:      #16A34A;
+      --accent-light:#DCFCE7;
+      --bg:          #F0FDFA;
+      --bg-white:    #FFFFFF;
+      --fg:          #134E4A;
+      --fg-muted:    #3D6B69;
+      --muted:       #E8F1F6;
+      --border:      #CCFBF1;
+      --shadow-sm:   0 1px 3px rgba(8,145,178,.12), 0 1px 2px rgba(8,145,178,.08);
+      --shadow-md:   0 4px 16px rgba(8,145,178,.14), 0 2px 6px rgba(8,145,178,.08);
+      --shadow-lg:   0 8px 32px rgba(8,145,178,.18), 0 4px 12px rgba(8,145,178,.10);
+      --radius:      12px;
+      --radius-lg:   20px;
+      --radius-full: 9999px;
+      --font-head:   'Figtree', sans-serif;
+      --font-body:   'Noto Sans', sans-serif;
+      --transition:  150ms cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Reset & Base ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--muted); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+    /* Focus rings */
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+
+    /* ── Skip Link ─────────────────────────────────────────── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--primary); color: #fff;
+      padding: .5rem 1rem; border-radius: var(--radius);
+      font-family: var(--font-head); font-weight: 600;
+      z-index: 9999; transition: top .2s;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── Nav ───────────────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .3s, box-shadow .3s, padding .3s;
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      padding: .65rem 2rem;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: var(--font-head); font-weight: 700;
+      font-size: 1.1rem; color: var(--fg); text-decoration: none;
+    }
+    .nav-logo svg { flex-shrink: 0; }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-head); font-size: .9rem; font-weight: 500;
+      color: var(--fg-muted); text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary); color: #fff !important;
+      padding: .5rem 1.25rem; border-radius: var(--radius-full);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100dvh;
+      background: linear-gradient(135deg, #134E4A 0%, #0E7490 40%, #0891B2 70%, #22D3EE 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; max-width: 1200px; width: 100%;
+    }
+    .hero-text { color: #fff; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .35rem 1rem; border-radius: var(--radius-full);
+      font-family: var(--font-head); font-size: .8rem; font-weight: 600;
+      color: #fff; letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge svg { width: 14px; height: 14px; }
+    .hero-title {
+      font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem;
+      color: #fff;
+    }
+    .hero-title span { color: #A7F3D0; }
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,.85);
+      max-width: 48ch; margin-bottom: 2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #fff; color: var(--primary);
+      font-family: var(--font-head); font-weight: 700; font-size: .95rem;
+      padding: .85rem 1.75rem; border-radius: var(--radius-full);
+      text-decoration: none; transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 2px solid rgba(255,255,255,.6); color: #fff;
+      font-family: var(--font-head); font-weight: 600; font-size: .95rem;
+      padding: .85rem 1.75rem; border-radius: var(--radius-full);
+      text-decoration: none; transition: all var(--transition);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+
+    /* ── Instagram Card ────────────────────────────────────── */
+    .ig-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1.5rem;
+      max-width: 360px; margin: 0 auto;
+    }
+    .ig-card-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+    }
+    .ig-avatar-wrap {
+      position: relative; flex-shrink: 0;
+    }
+    .ig-avatar-ring {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #F58529, #DD2A7B, #8134AF, #515BD4, #F58529);
+      padding: 3px;
+    }
+    .ig-avatar-inner {
+      background: #fff; border-radius: 50%; padding: 2px;
+      overflow: hidden; width: 100%; height: 100%;
+    }
+    .ig-avatar-inner img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    }
+    .ig-card-info { flex: 1; }
+    .ig-name {
+      font-family: var(--font-head); font-weight: 700; font-size: .95rem;
+      color: var(--fg); display: flex; align-items: center; gap: .4rem;
+    }
+    .ig-verified {
+      width: 18px; height: 18px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1877F2, #0891B2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .ig-verified svg { width: 10px; height: 10px; }
+    .ig-handle {
+      font-size: .8rem; color: var(--fg-muted); margin-top: .15rem;
+    }
+    .ig-handle a { color: var(--primary); text-decoration: none; }
+    .ig-handle a:hover { text-decoration: underline; }
+    .ig-category {
+      font-size: .75rem; color: var(--fg-muted); margin-top: .1rem;
+    }
+    .ig-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin: 1rem 0; padding: .75rem 0;
+      text-align: center;
+    }
+    .ig-stat-num {
+      font-family: var(--font-head); font-weight: 700; font-size: 1.1rem;
+      color: var(--fg);
+    }
+    .ig-stat-lbl {
+      font-size: .7rem; color: var(--fg-muted); margin-top: .1rem;
+      font-weight: 500;
+    }
+    .ig-bio {
+      font-size: .82rem; color: var(--fg-muted); line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .ig-actions {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .5rem; margin-bottom: 1rem;
+    }
+    .ig-btn {
+      font-family: var(--font-head); font-size: .8rem; font-weight: 600;
+      padding: .5rem; border-radius: var(--radius); text-align: center;
+      text-decoration: none; transition: all var(--transition); cursor: pointer;
+      border: none;
+    }
+    .ig-btn-main {
+      background: var(--primary); color: #fff;
+    }
+    .ig-btn-main:hover { background: var(--primary-dark); }
+    .ig-btn-sec {
+      background: var(--muted); color: var(--fg);
+    }
+    .ig-btn-sec:hover { background: var(--border); }
+    .ig-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 3px; border-radius: var(--radius); overflow: hidden;
+    }
+    .ig-grid-item {
+      aspect-ratio: 1; overflow: hidden;
+    }
+    .ig-grid-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .ig-grid-item:hover img { transform: scale(1.08); }
+
+    /* ── Section commons ───────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--accent-light); color: var(--accent);
+      font-family: var(--font-head); font-size: .75rem; font-weight: 700;
+      padding: .3rem .9rem; border-radius: var(--radius-full);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-head); font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800; color: var(--fg); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--primary); }
+    .section-sub {
+      font-size: 1rem; color: var(--fg-muted); line-height: 1.7; max-width: 52ch;
+    }
+
+    /* ── Reveal Animation ──────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.show { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right.show { opacity: 1; transform: translateX(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right {
+        opacity: 1; transform: none; transition: none;
+      }
+    }
+
+    /* ── About ─────────────────────────────────────────────── */
+    #about { background: var(--bg-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-photos {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .75rem; position: relative;
+    }
+    .about-photo {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-md); aspect-ratio: 4/5;
+    }
+    .about-photo:nth-child(1) { grid-column: 1; grid-row: 1 / 3; aspect-ratio: 3/4; }
+    .about-photo:nth-child(2) { grid-column: 2; aspect-ratio: 1; }
+    .about-photo:nth-child(3) { grid-column: 2; aspect-ratio: 1; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-badge-float {
+      position: absolute; bottom: -1rem; left: -1rem;
+      background: var(--primary); color: #fff;
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-md); min-width: 140px;
+      font-family: var(--font-head);
+    }
+    .about-badge-float .num {
+      font-size: 1.75rem; font-weight: 800; line-height: 1;
+    }
+    .about-badge-float .lbl { font-size: .8rem; opacity: .85; margin-top: .2rem; }
+    .badges {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem;
+    }
+    .badge {
+      background: var(--muted); color: var(--fg);
+      font-family: var(--font-head); font-size: .8rem; font-weight: 600;
+      padding: .35rem .85rem; border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Services ──────────────────────────────────────────── */
+    #services { background: var(--bg); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: #fff; border-radius: var(--radius-lg);
+      padding: 2rem; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s ease, box-shadow .25s ease;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-4px); box-shadow: var(--shadow-md);
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .service-icon svg { width: 26px; height: 26px; color: #fff; }
+    .service-card h3 {
+      font-family: var(--font-head); font-weight: 700; font-size: 1.05rem;
+      color: var(--fg); margin-bottom: .5rem;
+    }
+    .service-card p { font-size: .9rem; color: var(--fg-muted); line-height: 1.6; }
+
+    /* ── Gallery ───────────────────────────────────────────── */
+    #gallery { background: var(--fg); }
+    #gallery .section-title { color: #fff; }
+    #gallery .section-tag { background: rgba(255,255,255,.1); color: #A7F3D0; }
+    #gallery .section-sub { color: rgba(255,255,255,.7); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: .75rem; margin-top: 3rem;
+    }
+    .gallery-item {
+      overflow: hidden; border-radius: var(--radius);
+      position: relative; cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .gallery-item:nth-child(6) { grid-column: 3 / 5; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .4s ease;
+      display: block; aspect-ratio: 1;
+    }
+    .gallery-item:nth-child(1) img { aspect-ratio: 1; }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,145,178,.6), transparent);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── Stats ─────────────────────────────────────────────── */
+    #stats {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-item { color: #fff; }
+    .stat-num {
+      font-family: var(--font-head); font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 800; line-height: 1; color: #fff; display: block;
+    }
+    .stat-num .unit { font-size: 1.5rem; }
+    .stat-lbl {
+      font-size: .9rem; color: rgba(255,255,255,.8);
+      margin-top: .5rem; font-weight: 500;
+    }
+    .stat-divider {
+      width: 40px; height: 3px;
+      background: rgba(255,255,255,.3); border-radius: 2px;
+      margin: .75rem auto 0;
+    }
+
+    /* ── Contact ───────────────────────────────────────────── */
+    #contact { background: var(--bg-white); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-form {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block; font-family: var(--font-head); font-weight: 600;
+      font-size: .875rem; color: var(--fg); margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: .75rem 1rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      font-family: var(--font-body); font-size: .9rem; color: var(--fg);
+      background: #fff; transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(8,145,178,.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .submit-btn {
+      width: 100%; background: var(--primary); color: #fff;
+      font-family: var(--font-head); font-weight: 700; font-size: 1rem;
+      padding: .9rem; border-radius: var(--radius); border: none;
+      cursor: pointer; transition: background var(--transition), transform var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .submit-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--muted); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-icon svg { width: 20px; height: 20px; color: var(--primary); }
+    .contact-item h4 {
+      font-family: var(--font-head); font-weight: 700; font-size: .9rem;
+      color: var(--fg); margin-bottom: .2rem;
+    }
+    .contact-item p { font-size: .875rem; color: var(--fg-muted); line-height: 1.5; }
+    .social-links {
+      display: flex; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .social-link {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--muted); color: var(--fg);
+      font-family: var(--font-head); font-size: .85rem; font-weight: 600;
+      padding: .6rem 1rem; border-radius: var(--radius-full); text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    .social-link:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .social-link svg { width: 16px; height: 16px; }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    footer {
+      background: var(--fg); color: rgba(255,255,255,.7);
+      padding: 2rem; text-align: center;
+      font-size: .85rem;
+    }
+    footer strong { color: #fff; }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      #nav { padding: .75rem 1rem; }
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .ig-card { max-width: 100%; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photos { max-width: 400px; margin: 0 auto; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: auto; grid-row: auto; }
+      .gallery-item:nth-child(6) { grid-column: auto; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 3.5rem 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Saltar al contenido</a>
+
+  <!-- NAV -->
+  <nav id="nav" role="navigation" aria-label="Navegación principal">
+    <a href="#hero" class="nav-logo" aria-label="Laboratorio Fontana - Inicio">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0891B2"/>
+        <path d="M10 8h4v8l4-4v4l-4 4v4h-4V8z" fill="white"/>
+        <path d="M18 12h4v2h-4v2h4v2h-4v2h4v4h-6V12h2z" fill="white" opacity=".85"/>
+      </svg>
+      <span>LAC Fontana</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#gallery">Galería</a></li>
+      <li><a href="#contact" class="nav-cta">Turnos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Bienvenida">
+    <div class="hero-inner">
+      <div class="hero-text reveal-left">
+        <div class="hero-badge" aria-hidden="true">
+          <svg viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="7"/></svg>
+          Laboratorio Acreditado
+        </div>
+        <h1 class="hero-title">
+          Tu salud merece<br>
+          <span>resultados precisos</span>
+        </h1>
+        <p class="hero-desc">
+          En LAC Fontana realizamos análisis clínicos con tecnología de vanguardia y el compromiso de ofrecerte resultados confiables para el cuidado de tu bienestar.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary" aria-label="Solicitar turno">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Pedir turno
+          </a>
+          <a href="#services" class="btn-outline" aria-label="Ver servicios">
+            Ver análisis
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Instagram Card -->
+      <div class="reveal-right" style="transition-delay:.15s">
+        <div class="ig-card" role="complementary" aria-label="Perfil de Instagram">
+          <div class="ig-card-header">
+            <div class="ig-avatar-wrap">
+              <div class="ig-avatar-ring" aria-hidden="true">
+                <div class="ig-avatar-inner">
+                  <img src="assets/instagram/profile.jpg" alt="Foto de perfil de Laboratorio Fontana" loading="eager">
+                </div>
+              </div>
+            </div>
+            <div class="ig-card-info">
+              <div class="ig-name">
+                LAC Fontana
+                <div class="ig-verified" aria-label="Verificado">
+                  <svg viewBox="0 0 24 24" fill="white"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                </div>
+              </div>
+              <div class="ig-handle">
+                <a href="https://www.instagram.com/laboratorio.fontana/" target="_blank" rel="noopener" aria-label="Ver perfil en Instagram">@laboratorio.fontana</a>
+              </div>
+              <div class="ig-category">Laboratorio de Análisis Clínicos</div>
+            </div>
+          </div>
+
+          <div class="ig-stats" aria-label="Estadísticas del perfil">
+            <div>
+              <div class="ig-stat-num">132</div>
+              <div class="ig-stat-lbl">publicaciones</div>
+            </div>
+            <div>
+              <div class="ig-stat-num">376</div>
+              <div class="ig-stat-lbl">seguidores</div>
+            </div>
+            <div>
+              <div class="ig-stat-num">336</div>
+              <div class="ig-stat-lbl">siguiendo</div>
+            </div>
+          </div>
+
+          <p class="ig-bio">
+            Laboratorio de análisis clínicos comprometido con tu salud. Resultados confiables, atención personalizada y tecnología moderna.
+          </p>
+
+          <div class="ig-actions">
+            <a href="#contact" class="ig-btn ig-btn-main" aria-label="Contactar laboratorio">Contactar</a>
+            <a href="https://www.instagram.com/laboratorio.fontana/" target="_blank" rel="noopener" class="ig-btn ig-btn-sec" aria-label="Ver Instagram">Ver Instagram</a>
+          </div>
+
+          <div class="ig-grid" aria-label="Publicaciones recientes de Instagram">
+            <div class="ig-grid-item"><img src="assets/instagram/post-1.jpg" alt="Publicación 1" loading="lazy"></div>
+            <div class="ig-grid-item"><img src="assets/instagram/post-2.jpg" alt="Publicación 2" loading="lazy"></div>
+            <div class="ig-grid-item"><img src="assets/instagram/post-3.jpg" alt="Publicación 3" loading="lazy"></div>
+            <div class="ig-grid-item"><img src="assets/instagram/post-4.jpg" alt="Publicación 4" loading="lazy"></div>
+            <div class="ig-grid-item"><img src="assets/instagram/post-5.jpg" alt="Publicación 5" loading="lazy"></div>
+            <div class="ig-grid-item"><img src="assets/instagram/post-6.jpg" alt="Publicación 6" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photos reveal-left">
+            <div class="about-photo">
+              <img src="assets/instagram/post-7.jpg" alt="Laboratorio Fontana — equipo" loading="lazy">
+            </div>
+            <div class="about-photo">
+              <img src="assets/instagram/post-8.jpg" alt="Laboratorio Fontana — instalaciones" loading="lazy">
+            </div>
+            <div class="about-photo">
+              <img src="assets/instagram/post-9.jpg" alt="Laboratorio Fontana — análisis" loading="lazy">
+            </div>
+            <div class="about-badge-float" aria-hidden="true">
+              <div class="num">+132</div>
+              <div class="lbl">publicaciones compartidas</div>
+            </div>
+          </div>
+
+          <div class="reveal-right" style="transition-delay:.1s">
+            <div class="section-tag" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+              Quiénes somos
+            </div>
+            <h2 class="section-title" id="about-title">
+              Comprometidos con tu <span>salud</span>
+            </h2>
+            <p class="section-sub" style="margin-bottom:1.25rem">
+              LAC Fontana es un laboratorio de análisis clínicos dedicado a brindar resultados precisos y confiables. Combinamos tecnología moderna con una atención cálida y personalizada.
+            </p>
+            <p class="section-sub">
+              Nuestro equipo de profesionales trabaja con rigor científico para que puedas tomar decisiones informadas sobre tu salud, siempre acompañado por expertos que se preocupan por vos.
+            </p>
+            <div class="badges" aria-label="Áreas de especialidad">
+              <span class="badge">Análisis de sangre</span>
+              <span class="badge">Orina y cultivos</span>
+              <span class="badge">Hemograma completo</span>
+              <span class="badge">Bioquímica</span>
+              <span class="badge">Hormonas</span>
+              <span class="badge">Resultados online</span>
+              <span class="badge">Atención rápida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div style="text-align:center; max-width:600px; margin:0 auto;" class="reveal">
+          <div class="section-tag" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 3a4 4 0 010 8 4 4 0 010-8zm0 10c2.7 0 8 1.34 8 4v1H4v-1c0-2.66 5.3-4 8-4z"/></svg>
+            Nuestros servicios
+          </div>
+          <h2 class="section-title" id="services-title">
+            Análisis clínicos para<br><span>cada necesidad</span>
+          </h2>
+          <p class="section-sub" style="margin:0 auto">
+            Ofrecemos una amplia gama de estudios de laboratorio con equipamiento de última generación.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal" style="transition-delay:.05s">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3"/></svg>
+            </div>
+            <h3>Hemograma Completo</h3>
+            <p>Análisis detallado de células sanguíneas para evaluar tu estado de salud general y detectar anemias, infecciones y más.</p>
+          </div>
+
+          <div class="service-card reveal" style="transition-delay:.1s">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <h3>Bioquímica Clínica</h3>
+            <p>Glucemia, colesterol, triglicéridos, función hepática y renal. Paneles completos adaptados a tu perfil metabólico.</p>
+          </div>
+
+          <div class="service-card reveal" style="transition-delay:.15s">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3>Hormonas y Tiroides</h3>
+            <p>Evaluación hormonal completa: TSH, T3, T4, perfil tiroideo, hormonas reproductivas y suprarrenales.</p>
+          </div>
+
+          <div class="service-card reveal" style="transition-delay:.2s">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Microbiología y Cultivos</h3>
+            <p>Urocultivos, coprocultivos y antibiogramas para identificar agentes infecciosos y su sensibilidad antibiótica.</p>
+          </div>
+
+          <div class="service-card reveal" style="transition-delay:.25s">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <h3>Inmunología y Serología</h3>
+            <p>Detección de anticuerpos, marcadores infecciosos (HIV, hepatitis, VDRL) y autoanticuerpos reumatológicos.</p>
+          </div>
+
+          <div class="service-card reveal" style="transition-delay:.3s">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg>
+            </div>
+            <h3>Resultados Online</h3>
+            <p>Accedé a tus resultados de forma segura y rápida desde cualquier dispositivo, cuando los necesites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-tag" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Instagram
+          </div>
+          <h2 class="section-title" id="gallery-title">Nuestro laboratorio<br><span style="color:#A7F3D0">en imágenes</span></h2>
+          <p class="section-sub">Seguinos en Instagram y conocé de cerca nuestro trabajo día a día.</p>
+        </div>
+        <div class="gallery-grid" role="list" aria-label="Galería de fotos del laboratorio">
+          <div class="gallery-item reveal" style="transition-delay:.05s" role="listitem">
+            <img src="assets/instagram/post-1.jpg" alt="Laboratorio Fontana — foto 1" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.1s" role="listitem">
+            <img src="assets/instagram/post-2.jpg" alt="Laboratorio Fontana — foto 2" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.15s" role="listitem">
+            <img src="assets/instagram/post-3.jpg" alt="Laboratorio Fontana — foto 3" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.2s" role="listitem">
+            <img src="assets/instagram/post-4.jpg" alt="Laboratorio Fontana — foto 4" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.25s" role="listitem">
+            <img src="assets/instagram/post-5.jpg" alt="Laboratorio Fontana — foto 5" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.3s" role="listitem">
+            <img src="assets/instagram/post-10.jpg" alt="Laboratorio Fontana — foto 10" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.35s" role="listitem">
+            <img src="assets/instagram/post-11.jpg" alt="Laboratorio Fontana — foto 11" loading="lazy">
+          </div>
+          <div class="gallery-item reveal" style="transition-delay:.4s" role="listitem">
+            <img src="assets/instagram/post-12.jpg" alt="Laboratorio Fontana — foto 12" loading="lazy">
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2rem" class="reveal">
+          <a href="https://www.instagram.com/laboratorio.fontana/" target="_blank" rel="noopener"
+             class="btn-primary" style="display:inline-flex; background:#fff; color:var(--primary);"
+             aria-label="Ver más en Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Ver más en Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" aria-label="Estadísticas del laboratorio">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal" style="transition-delay:.05s">
+            <span class="stat-num"><span class="counter" data-target="132">0</span></span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <p class="stat-lbl">Publicaciones en Instagram</p>
+          </div>
+          <div class="stat-item reveal" style="transition-delay:.1s">
+            <span class="stat-num"><span class="counter" data-target="376">0</span></span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <p class="stat-lbl">Seguidores en Instagram</p>
+          </div>
+          <div class="stat-item reveal" style="transition-delay:.15s">
+            <span class="stat-num"><span class="counter" data-target="100">0</span><span class="unit">%</span></span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <p class="stat-lbl">Compromiso con la calidad</p>
+          </div>
+          <div class="stat-item reveal" style="transition-delay:.2s">
+            <span class="stat-num"><span class="counter" data-target="24">0</span><span class="unit">h</span></span>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <p class="stat-lbl">Resultados disponibles online</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal-left">
+            <div class="section-tag" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              Contacto
+            </div>
+            <h2 class="section-title" id="contact-title">
+              Pedí tu <span>turno</span> hoy
+            </h2>
+            <p class="section-sub" style="margin-bottom:2rem">
+              Completá el formulario o contactanos directamente por nuestras redes. Te respondemos a la brevedad.
+            </p>
+
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <h4>Ubicación</h4>
+                  <p>Consultá nuestra dirección en el perfil de Instagram</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </div>
+                <div>
+                  <h4>Instagram</h4>
+                  <p><a href="https://www.instagram.com/laboratorio.fontana/" target="_blank" rel="noopener" style="color:var(--primary)">@laboratorio.fontana</a></p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </div>
+                <div>
+                  <h4>Horarios</h4>
+                  <p>Consultá horarios de atención en Instagram</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links" aria-label="Redes sociales">
+              <a href="https://www.instagram.com/laboratorio.fontana/" target="_blank" rel="noopener" class="social-link" aria-label="Seguinos en Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal-right" style="transition-delay:.1s">
+            <form class="contact-form" aria-label="Formulario de contacto" onsubmit="handleSubmit(event)">
+              <div class="form-group">
+                <label for="nombre">Nombre completo <span aria-hidden="true" style="color:var(--primary)">*</span></label>
+                <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span aria-hidden="true" style="color:var(--primary)">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@email.com">
+              </div>
+              <div class="form-group">
+                <label for="tel">Teléfono</label>
+                <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="+54 ...">
+              </div>
+              <div class="form-group">
+                <label for="estudio">Tipo de estudio</label>
+                <select id="estudio" name="estudio">
+                  <option value="">Seleccioná un análisis</option>
+                  <option>Hemograma completo</option>
+                  <option>Bioquímica / Glucemia</option>
+                  <option>Hormonas y tiroides</option>
+                  <option>Cultivos y microbiología</option>
+                  <option>Inmunología / Serología</option>
+                  <option>Otro / Consulta</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="¿Tenés alguna consulta o pedido especial?"></textarea>
+              </div>
+              <button type="submit" class="submit-btn" aria-label="Enviar consulta">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Enviar consulta
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <p>&copy; 2026 <strong>LAC Fontana — Laboratorio de Análisis Clínicos</strong>. Todos los derechos reservados. &nbsp;|&nbsp;
+      <a href="https://www.instagram.com/laboratorio.fontana/" target="_blank" rel="noopener" style="color:var(--secondary)">@laboratorio.fontana</a>
+    </p>
+  </footer>
+
+  <script>
+    /* Nav scroll */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* Intersection Observer — reveal */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+      .forEach(el => observer.observe(el));
+
+    /* Counter animation */
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.target;
+        const duration = 1500;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.floor(current);
+          if (current >= target) clearInterval(timer);
+        }, 16);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    /* Parallax on hero */
+    const hero = document.getElementById('hero');
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY;
+      if (offset < window.innerHeight) {
+        hero.style.transform = `translateY(${offset * 0.25}px)`;
+      }
+    }, { passive: true });
+
+    /* Form submit */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.textContent = '¡Consulta enviada!';
+      btn.style.background = 'var(--accent)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar consulta';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
